@@ -12,15 +12,20 @@ class RickCubit extends Cubit<RickState> {
 
   RickCubit(this.repository) : super(RickInitial());
 
-  List<RickResults> allCharacters = []; 
-  String? nextPage; 
+  List<RickResults> allCharacters = [];
+  String? nextPage;
   bool isLoadingMore = false;
 
+  void foo(int value, [String? value1]) {
+    // This is a placeholder method to demonstrate the use of an opt
+  }
+
   Future<void> getCharacters({bool loadMore = false}) async {
+    foo(0);
     if (loadMore) {
-      if (nextPage == null || isLoadingMore) return; 
+      if (nextPage == null || isLoadingMore) return;
       isLoadingMore = true;
-      emit(LoadingMore(allCharacters)); 
+      emit(LoadingMore(allCharacters));
     } else {
       emit(Loading());
     }
@@ -36,7 +41,7 @@ class RickCubit extends Cubit<RickState> {
       (response) {
         nextPage = response.info.next;
         if (loadMore) {
-          allCharacters.addAll(response.results); 
+          allCharacters.addAll(response.results);
         } else {
           allCharacters = response.results;
         }
@@ -48,7 +53,8 @@ class RickCubit extends Cubit<RickState> {
 
   Future<void> getCharacterDetail(int id) async {
     emit(Loading());
-    final Either<Failure, RickResults> either = await repository.getCharacterDetail(id);
+    final Either<Failure, RickResults> either =
+        await repository.getCharacterDetail(id);
 
     either.fold(
       (failure) => emit(Error(failure.message)),

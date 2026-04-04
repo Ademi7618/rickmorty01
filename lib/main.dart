@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_it/get_it.dart';
 import 'package:rickmorty01/di/inject_module.dart';
-import 'package:rickmorty01/screen/rick_screen.dart';
+import 'package:rickmorty01/riverpod/counter_riverpod.dart';
+// import 'package:rickmorty01/screen/rick_screen.dart';
 
 void main() {
   GetIt.instance.debugEventsEnabled = true;
@@ -16,7 +18,9 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: const RickScreen(),
+      home: const ProviderScope(
+        child: CounterRiverpod(),
+      ),
     );
   }
 }
